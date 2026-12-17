@@ -6108,6 +6108,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1541590264}
   m_CullTransparentMesh: 1
+--- !u!4 &1546955765 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 400008, guid: 75dcb58506746b84db987c4ce01e99b5, type: 3}
+  m_PrefabInstance: {fileID: 72994411}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1551569457
 GameObject:
   m_ObjectHideFlags: 0
@@ -9553,6 +9558,7 @@ MonoBehaviour:
   reserveAmmo: 150
   reloadTime: 1.5
   gunModel: {fileID: 1967261608}
+  magazine: {fileID: 1546955765}
   muzzleFlash: {fileID: 1146095870}
   hitSparks: {fileID: 1551569459}
   recoilKick: 0.08
