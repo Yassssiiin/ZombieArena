@@ -99,30 +99,41 @@ public class Gun : MonoBehaviour
     }
 
     // Reload "animation" made in code instead of an animation clip:
-    // the gun tilts sideways and the magazine drops out, then both come back.
+    // the gun tilts so its underside faces us, the old magazine slides out,
+    // disappears (thrown away), and a new one slides back in.
     void AnimateReload()
     {
         if (!IsReloading)
         {
             gunModel.localRotation = gunRestRotation;
             reloadOffset = Vector3.zero;
-            if (magazine != null) magazine.localPosition = magazineRestPosition;
+            if (magazine != null)
+            {
+                magazine.localPosition = magazineRestPosition;
+                magazine.gameObject.SetActive(true);
+            }
             return;
         }
 
         float t = (Time.time - reloadStartTime) / reloadTime; // reload progress: 0 at start, 1 when done
         float tilt = Mathf.Sin(t * Mathf.PI);                  // 0 -> 1 -> 0, smooth in and out
 
-        // Rotate the gun on top of its rest rotation (muzzle up, turned in, rolled so the
-        // magazine faces the camera) and pull it towards the centre of the screen.
-        gunModel.localRotation = gunRestRotation * Quaternion.Euler(-20f * tilt, -20f * tilt, -45f * tilt);
-        reloadOffset = new Vector3(-0.06f, -0.03f, 0.02f) * tilt;
+        // Rotate the gun on top of its rest rotation: muzzle up, turned in, and rolled onto its
+        // side so the magazine faces the camera. Lift it into view too.
+        gunModel.localRotation = gunRestRotation * Quaternion.Euler(-25f * tilt, -25f * tilt, -60f * tilt);
+        reloadOffset = new Vector3(-0.08f, 0.12f, 0.02f) * tilt;
 
         if (magazine != null)
         {
-            // Out during the first half, back in during the second (a "V" shape from 0 to 1 to 0).
-            float drop = t < 0.5f ? t * 2f : (1f - t) * 2f;
-            magazine.localPosition = magazineRestPosition + Vector3.down * 0.25f * drop;
+            // How far the magazine is pulled out (0 = seated, 1 = fully out), in three phases.
+            float outAmount;
+            if (t < 0.4f) outAmount = t / 0.4f;                       // old magazine slides out
+            else if (t < 0.85f) outAmount = 1f - (t - 0.4f) / 0.45f;  // new magazine slides in
+            else outAmount = 0f;                                      // seated
+            magazine.localPosition = magazineRestPosition + Vector3.down * 0.15f * outAmount;
+
+            // Hide it for a moment at the bottom: that is the "swap" to a fresh magazine.
+            magazine.gameObject.SetActive(t < 0.4f || t > 0.5f);
         }
     }
 
