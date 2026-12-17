@@ -140,3 +140,12 @@ crashlytics-build.properties
 # Local helper scripts and screenshots (not part of the game)
 /AgentScripts/
 /Screenshots/
+
+# Unity Asset Store packages: the Asset Store EULA forbids redistributing their source files.
+# Re-import them with the commands in README.md.
+/Assets/ZombieMale_AAB/
+/Assets/ZombieMale_AAB.meta
+/Assets/Weapons_ChamferZone/
+/Assets/Weapons_ChamferZone.meta
+/Assets/Kevin Iglesias/
+/Assets/Kevin Iglesias.meta
