@@ -15,6 +15,8 @@ public class ZombieAI : MonoBehaviour
     Transform player;
     Health playerHealth;
     float nextAttackTime;
+    float staggerUntil;     // while Time.time is below this, the zombie is flinching and can't move
+    float nextFlinchTime;   // flinch at most once per second, or a machine gun would freeze it forever
 
     void Start()
     {
@@ -27,11 +29,27 @@ public class ZombieAI : MonoBehaviour
         playerHealth = playerObject.GetComponent<Health>();
 
         health.onDeath.AddListener(Die); // run Die() when our Health hits zero
+        health.onDamaged.AddListener(Flinch);
+    }
+
+    // Hit reaction: play the "hurt" animation and stop walking for a moment.
+    void Flinch()
+    {
+        if (health.IsDead || Time.time < nextFlinchTime) return; // the death animation wins
+        nextFlinchTime = Time.time + 1f;
+        staggerUntil = Time.time + 0.35f;
+        if (animator != null) animator.SetTrigger("Hit");
     }
 
     void Update()
     {
         if (health.IsDead) return;
+
+        if (Time.time < staggerUntil)
+        {
+            agent.isStopped = true; // flinching: stand still
+            return;
+        }
 
         if (playerHealth.IsDead)
         {

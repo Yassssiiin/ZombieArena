@@ -23,7 +23,9 @@ public class Gun : MonoBehaviour
     public Transform magazine;          // the gun's magazine part, dropped out during reload
     public ArmIK leftHandIK;            // moves the left hand onto the magazine while reloading
     public Light muzzleFlash;           // short orange flash at the barrel
-    public ParticleSystem hitSparks;    // moved to each hit point and emitted
+    public ParticleSystem hitSparks;    // moved to each hit point and emitted (walls, crates, floor)
+    public ParticleSystem bloodSpray;   // same idea, but used when we hit something with Health
+    public HitFeedback hitFeedback;     // hitmarker + damage numbers on the HUD
     public float recoilKick = 0.08f;    // how far the gun jumps back per shot (metres)
     public AudioSource audioSource;
     public AudioClip shotSound;
@@ -77,13 +79,21 @@ public class Gun : MonoBehaviour
         Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
         if (Physics.Raycast(ray, out RaycastHit hit, range))
         {
-            // Sparks at the impact point, pointing away from the surface (along its normal).
-            hitSparks.transform.SetPositionAndRotation(hit.point, Quaternion.LookRotation(hit.normal));
-            hitSparks.Emit(12);
-
-            // If the thing we hit (or its parent) has Health, damage it.
+            // If the thing we hit (or its parent) has Health, it's a zombie: blood and damage.
+            // Otherwise it's the level: sparks. Both point away from the surface (along its normal).
             Health target = hit.collider.GetComponentInParent<Health>();
-            if (target != null) target.TakeDamage(damage);
+            if (target != null)
+            {
+                bloodSpray.transform.SetPositionAndRotation(hit.point, Quaternion.LookRotation(hit.normal));
+                bloodSpray.Emit(50);
+                target.TakeDamage(damage);
+                if (hitFeedback != null) hitFeedback.ShowHit(hit.point, damage, target.IsDead);
+            }
+            else
+            {
+                hitSparks.transform.SetPositionAndRotation(hit.point, Quaternion.LookRotation(hit.normal));
+                hitSparks.Emit(12);
+            }
         }
 
         gunModel.localPosition -= Vector3.forward * recoilKick; // recoil: push the gun backwards
