@@ -18,7 +18,7 @@ Survive 5 waves of zombies in a fenced yard at night, armed with a rifle and a f
 ## Opening the project
 
 1. Install **Unity 6000.7.1f1** and clone this repo (Git LFS is required for textures).
-2. The zombie, rifle and zombie animations come from the Unity Asset Store. Their licence does not allow
+2. The zombie, rifle, first-person arms and zombie animations come from the Unity Asset Store. Their licence does not allow
    re-uploading the files, so they are **not in this repo**. Import them (free) with the Unity CLI,
    signed in to any Unity account:
 
@@ -27,9 +27,10 @@ Survive 5 waves of zombies in a fenced yard at night, armed with a rifle and a f
    unity assetlibrary import 29fbcc50-a54e-4529-af4e-0b9ebe402d6b --project . --render-pipeline urp
    unity assetlibrary import 01a1a397-9ab9-7192-a91a-96d78b4af0a5 --project .
    unity assetlibrary import 01a1c324-c0ce-7ad0-8970-3d8519914e15 --project .
+   unity assetlibrary import 1b6f0b1d-dfc6-45ac-9749-d918eb7b3ff4 --project .
    ```
 
-   Or add the three packages listed under Credits to your assets on the Asset Store and import them from the Package Manager.
+   Or add the four packages listed under Credits to your assets on the Asset Store and import them from the Package Manager.
 3. Open `Assets/Scenes/Arena.unity` and press Play.
 
 ## Scripts (`Assets/Scripts`)
@@ -49,4 +50,5 @@ Survive 5 waves of zombies in a fenced yard at night, armed with a rifle and a f
 - **Zombie model:** [FREE Zombie Male AAB](https://assetstore.unity.com/packages/3d/characters/humanoids/free-zombie-male-aab-336744) by Studio New Punch (Unity Asset Store EULA)
 - **Zombie animations:** [Zombie Monster Animations FREE](https://assetstore.unity.com/packages/3d/characters/humanoids/fantasy/zombie-monster-animations-free-259680) by Kevin Iglesias (Unity Asset Store EULA)
 - **Rifle:** [FPS AKM - Model & Textures](https://assetstore.unity.com/packages/3d/fps-akm-model-textures-63654) by ChamferZone (Unity Asset Store EULA)
+- **First-person arms:** [Survivalist character](https://assetstore.unity.com/packages/slug/181470) (FPS gloved arms, recoloured as SWAT gear) (Unity Asset Store EULA)
 - **Textures:** Asphalt 02, Brick 4, Green Metal Rust and Weathered Brown Planks from [Poly Haven](https://polyhaven.com) (CC0)
