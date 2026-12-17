@@ -1765,8 +1765,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a301a7845bbe354ea609f116ee0ff12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlickerLight
-  minIntensity: 2
-  maxIntensity: 6
+  minIntensity: 5
+  maxIntensity: 14
   speed: 4
   blackoutChance: 0.12
 --- !u!1 &438672456
@@ -5590,8 +5590,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a301a7845bbe354ea609f116ee0ff12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlickerLight
-  minIntensity: 2
-  maxIntensity: 6
+  minIntensity: 5
+  maxIntensity: 14
   speed: 4
   blackoutChance: 0.12
 --- !u!1 &1482148225
@@ -9285,7 +9285,7 @@ Light:
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 1, g: 0.96, b: 0.85, a: 1}
-  m_Intensity: 90
+  m_Intensity: 45
   m_Range: 35
   m_SpotAngle: 60
   m_InnerSpotAngle: 25
