@@ -717,7 +717,10 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: cd44a59ea66a2924c85034b07ae09ae1, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 400008, guid: 75dcb58506746b84db987c4ce01e99b5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1585719329}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 75dcb58506746b84db987c4ce01e99b5, type: 3}
 --- !u!4 &72994412 stripped
@@ -8442,6 +8445,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1773896825}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1585719328
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1585719329}
+  m_Layer: 0
+  m_Name: MagGrip
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1585719329
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1585719328}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.012175695, y: 0.7500104, z: 0.6525401, w: 0.10736645}
+  m_LocalPosition: {x: -0.030816654, y: -0.048882216, z: -0.13821307}
+  m_LocalScale: {x: 1.0000004, y: 1, z: 1.0000002}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1546955765}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1648757105
 GameObject:
   m_ObjectHideFlags: 0
@@ -9559,6 +9593,7 @@ MonoBehaviour:
   reloadTime: 1.5
   gunModel: {fileID: 1967261608}
   magazine: {fileID: 1546955765}
+  leftHandIK: {fileID: 4641523200503382828}
   muzzleFlash: {fileID: 1146095870}
   hitSparks: {fileID: 1551569459}
   recoilKick: 0.08
@@ -11457,6 +11492,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4641523200503382827}
+  - component: {fileID: 4641523200503382828}
   m_Layer: 0
   m_Name: Arms
   m_TagString: Untagged
@@ -11481,6 +11517,23 @@ Transform:
   - {fileID: 4641523200573904104}
   m_Father: {fileID: 1967261608}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4641523200503382828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4641523200503382826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8121b69028ecb0c45ba51cf411767b10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArmIK
+  upperArm: {fileID: 4641523201044587288}
+  lowerArm: {fileID: 4641523199699039056}
+  hand: {fileID: 4641523200453965802}
+  target: {fileID: 1585719329}
+  weight: 0
 --- !u!1 &4641523200513243473
 GameObject:
   m_ObjectHideFlags: 0

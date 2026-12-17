@@ -21,6 +21,7 @@ public class Gun : MonoBehaviour
     [Header("Effects")]
     public Transform gunModel;          // visible gun, child of the camera
     public Transform magazine;          // the gun's magazine part, dropped out during reload
+    public ArmIK leftHandIK;            // moves the left hand onto the magazine while reloading
     public Light muzzleFlash;           // short orange flash at the barrel
     public ParticleSystem hitSparks;    // moved to each hit point and emitted
     public float recoilKick = 0.08f;    // how far the gun jumps back per shot (metres)
@@ -98,9 +99,13 @@ public class Gun : MonoBehaviour
         muzzleFlash.enabled = false;
     }
 
-    // Reload "animation" made in code instead of an animation clip:
-    // the gun tilts so its underside faces us, the old magazine slides out,
-    // disappears (thrown away), and a new one slides back in.
+    // Reload "animation" made in code instead of an animation clip. Timeline (t = 0..1):
+    //   0.00-0.15  left hand moves from the handguard to the magazine
+    //   0.15-0.40  hand pulls the old magazine out
+    //   0.40-0.50  magazine hidden: the swap to a fresh one
+    //   0.50-0.80  hand pushes the new magazine in
+    //   0.80-1.00  hand goes back to the handguard
+    // Meanwhile the whole gun tilts so its underside faces the camera.
     void AnimateReload()
     {
         if (!IsReloading)
@@ -112,6 +117,7 @@ public class Gun : MonoBehaviour
                 magazine.localPosition = magazineRestPosition;
                 magazine.gameObject.SetActive(true);
             }
+            if (leftHandIK != null) leftHandIK.weight = 0f;
             return;
         }
 
@@ -125,15 +131,24 @@ public class Gun : MonoBehaviour
 
         if (magazine != null)
         {
-            // How far the magazine is pulled out (0 = seated, 1 = fully out), in three phases.
-            float outAmount;
-            if (t < 0.4f) outAmount = t / 0.4f;                       // old magazine slides out
-            else if (t < 0.85f) outAmount = 1f - (t - 0.4f) / 0.45f;  // new magazine slides in
-            else outAmount = 0f;                                      // seated
+            // How far the magazine is pulled out (0 = seated, 1 = fully out).
+            float outAmount = 0f;
+            if (t > 0.15f && t < 0.4f) outAmount = (t - 0.15f) / 0.25f;        // old magazine slides out
+            else if (t >= 0.4f && t < 0.5f) outAmount = 1f;                    // at the bottom
+            else if (t >= 0.5f && t < 0.8f) outAmount = 1f - (t - 0.5f) / 0.3f; // new magazine slides in
             magazine.localPosition = magazineRestPosition + Vector3.down * 0.15f * outAmount;
 
             // Hide it for a moment at the bottom: that is the "swap" to a fresh magazine.
             magazine.gameObject.SetActive(t < 0.4f || t > 0.5f);
+        }
+
+        if (leftHandIK != null)
+        {
+            // IK weight: 0 = hand on the handguard, 1 = hand on the magazine (see ArmIK.cs).
+            float handWeight = 1f;
+            if (t < 0.15f) handWeight = t / 0.15f;               // reaching for the magazine
+            else if (t > 0.8f) handWeight = (1f - t) / 0.2f;     // going back to the handguard
+            leftHandIK.weight = handWeight;
         }
     }
 

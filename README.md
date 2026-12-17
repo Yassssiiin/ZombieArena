@@ -38,11 +38,12 @@ Survive 5 waves of zombies in a fenced yard at night, armed with a rifle and a f
 | Script | What it does |
 |---|---|
 | `PlayerController.cs` | Character-controller movement, mouse look, jump, flashlight toggle |
-| `Gun.cs` | Hitscan shooting (raycast from screen centre), fire rate, ammo, reload, recoil, muzzle flash, sparks |
+| `Gun.cs` | Hitscan shooting (raycast from screen centre), fire rate, ammo, reload (code-driven animation: tilt, magazine out/in), recoil, muzzle flash, sparks |
 | `Health.cs` | Hit points with damage and death events, shared by the player and zombies |
 | `ZombieAI.cs` | NavMesh chase, melee attack on a cooldown, drives the zombie Animator (walk / attack / death) |
 | `WaveManager.cs` | Spawns 5 waves of faster, larger groups; scoring and win check |
 | `GameUI.cs` | HUD (wave, score, HP, ammo, FPS), damage overlay, win / death screen |
+| `ArmIK.cs` | Two-bone inverse kinematics (law of cosines) that moves the left hand onto the magazine during reload |
 | `FlickerLight.cs` | Perlin-noise flicker for the broken street lamps |
 
 ## Credits
