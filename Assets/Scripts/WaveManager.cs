@@ -20,6 +20,10 @@ public class WaveManager : MonoBehaviour
     public float speedIncreasePerWave = 0.4f; // wave n walks at 1.8 + 0.4*(n-1) m/s
     public int pointsPerKill = 100;
 
+    [Header("Resupply")]
+    public Gun playerGun;                    // its reserve ammo is refilled before every wave
+    public int reserveAmmoPerWave = 150;     // so a player who misses a lot can't run out and get stuck
+
     public int CurrentWave { get; private set; }
     public int ZombiesAlive { get; private set; }
     public int Score { get; private set; }
@@ -33,6 +37,7 @@ public class WaveManager : MonoBehaviour
         {
             CurrentWave = wave;
             WaveInProgress = false;
+            playerGun.reserveAmmo = Mathf.Max(playerGun.reserveAmmo, reserveAmmoPerWave); // resupply (never takes ammo away)
             yield return new WaitForSeconds(timeBetweenWaves); // "WAVE n" is shown during this pause
 
             WaveInProgress = true;
