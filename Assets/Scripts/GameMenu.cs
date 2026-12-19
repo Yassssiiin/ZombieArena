@@ -19,7 +19,7 @@ public class GameMenu : MonoBehaviour
 
     public static bool skipMenu;     // static = survives a scene reload, so "restart" goes straight into the game
 
-    const string Controls = "WASD  move      SHIFT  sprint      SPACE  jump\nMOUSE  look and shoot      R  reload      F  flashlight\n\n";
+    const string Controls = "WASD  move      SHIFT  sprint      SPACE  jump\nMOUSE  look and shoot      R  reload      F  flashlight\n1 / 2 or WHEEL  switch weapon      E  buy\n\n";
 
     bool started; // false on the start menu, true once the game has begun
 
@@ -27,7 +27,7 @@ public class GameMenu : MonoBehaviour
     {
         ambience.ignoreListenerPause = true;
         if (skipMenu) Resume();
-        else Open("ZOMBIE ARENA", "Survive 5 waves of the dead. Aim for the head.\n\n" + Controls + "ENTER  start      Q  quit");
+        else Open("ZOMBIE ARENA", "Survive 10 rounds, then kill the boss. Earn points, buy guns and perks.\n\n" + Controls + "ENTER  start      Q  quit");
         skipMenu = false;
     }
 

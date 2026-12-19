@@ -4,7 +4,7 @@ using UnityEngine;
 
 // Tells the player "your shot landed": a hitmarker that flashes around the crosshair
 // (red on a kill) and a damage number (orange and bigger for a headshot) that floats up from the hit point and fades out.
-// Gun.cs calls ShowHit() every time a bullet damages something.
+// Gun.cs calls ShowHit() every time a bullet (or shotgun pellet) damages something.
 public class HitFeedback : MonoBehaviour
 {
     public Camera playerCamera;

@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// On-screen display: health, ammo, wave, score, FPS, red damage screen, and the win/lose screens.
+// On-screen display: health, ammo, round, points, perks, boss health, FPS, red damage screen, and the win/lose screens.
 // It only reads values from the other scripts; it never changes the gameplay itself
 // (except freezing the game and disabling the player when the game ends).
 public class GameUI : MonoBehaviour
@@ -21,7 +21,10 @@ public class GameUI : MonoBehaviour
     public TMP_Text ammoText;
     public TMP_Text waveText;
     public TMP_Text scoreText;
-    public TMP_Text centerText;          // big "WAVE 2" message between waves
+    public TMP_Text perksText;           // names of the perks the player bought
+    public GameObject bossBar;           // only visible during the boss fight
+    public RectTransform bossBarFill;
+    public TMP_Text centerText;          // big "ROUND 2" message between rounds
     public TMP_Text fpsText;
     public Image damageOverlay;          // full-screen red image; its alpha is changed every frame
 
@@ -38,6 +41,8 @@ public class GameUI : MonoBehaviour
     void Start()
     {
         endScreen.SetActive(false);
+        bossBar.SetActive(false);
+        perksText.text = "";
         playerHealth.onDamaged.AddListener(() => hitFlash = 0.5f); // lambda: a tiny unnamed function
         playerHealth.onDeath.AddListener(() => EndGame(false));
     }
@@ -48,10 +53,20 @@ public class GameUI : MonoBehaviour
 
         healthText.text = Mathf.CeilToInt(playerHealth.CurrentHealth).ToString();
         healthBarFill.localScale = new Vector3(healthFraction, 1f, 1f);
-        ammoText.text = gun.IsReloading ? "RELOADING..." : $"{gun.AmmoInMagazine} / {gun.reserveAmmo}";
-        waveText.text = $"WAVE {waves.CurrentWave} / {waves.totalWaves}";
-        scoreText.text = $"SCORE {waves.Score}";
-        centerText.text = (waves.WaveInProgress || Time.timeScale == 0f) ? "" : $"WAVE {waves.CurrentWave}";
+        Weapon weapon = gun.Current;
+        string reserve = weapon.unlimitedReserve ? "\u221E" : weapon.reserveAmmo.ToString(); // \u221E is the infinity sign
+        string ammo = gun.IsReloading ? "RELOADING..." : $"{weapon.ammoInMagazine} / {reserve}";
+        ammoText.text = $"<size=55%>{weapon.weaponName}</size>\n{ammo}";
+        string round = waves.BossRound ? "FINAL BOSS" : $"ROUND {waves.CurrentWave}";
+        waveText.text = waves.BossRound ? round : $"{round} / {waves.totalWaves}";
+        scoreText.text = $"POINTS {waves.Points}";
+        centerText.text = (waves.WaveInProgress || Time.timeScale == 0f) ? "" : round;
+
+        if (waves.Boss != null)
+        {
+            bossBar.SetActive(!waves.Boss.IsDead);
+            bossBarFill.localScale = new Vector3(waves.Boss.CurrentHealth / waves.Boss.maxHealth, 1f, 1f);
+        }
 
         // Red screen: a short flash on every hit, plus a steady red tint below 30% health.
         hitFlash = Mathf.Max(hitFlash - Time.deltaTime, 0f);
@@ -72,6 +87,12 @@ public class GameUI : MonoBehaviour
         }
     }
 
+    // Called by PerkMachine.cs. The colour is written as a rich-text tag, so each name keeps its own.
+    public void ShowPerk(string perkName, Color color)
+    {
+        perksText.text += $"<color=#{ColorUtility.ToHtmlStringRGB(color)}>{perkName}</color>\n";
+    }
+
     void EndGame(bool won)
     {
         gameOver = true;
@@ -82,7 +103,7 @@ public class GameUI : MonoBehaviour
         endScreen.SetActive(true);
         endTitle.text = won ? "YOU SURVIVED" : "YOU DIED";
         endTitle.color = won ? new Color(0.5f, 1f, 0.5f) : new Color(1f, 0.25f, 0.2f);
-        endDetails.text = $"Score: {waves.Score}     Wave reached: {waves.CurrentWave} / {waves.totalWaves}\n\nPress ENTER to play again";
+        endDetails.text = $"Score: {waves.Score}     Round reached: {waves.CurrentWave} / {waves.totalWaves}\n\nPress ENTER to play again";
 
         Time.timeScale = 0f; // freeze all movement and timers
     }

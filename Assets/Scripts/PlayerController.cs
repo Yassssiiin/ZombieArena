@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
     [Header("Movement")]
     public float walkSpeed = 5f;      // metres per second
     public float sprintSpeed = 7.5f;  // while holding Shift and moving forward
+    [HideInInspector] public float speedMultiplier = 1f; // the Swift Feet perk sets this to 1.25
     public float jumpHeight = 1.2f;   // metres
     public float gravity = -20f;      // m/s^2, stronger than real (-9.81) so jumps feel snappy
 
@@ -68,7 +69,7 @@ public class PlayerController : MonoBehaviour
         float z = (keyboard.wKey.isPressed ? 1f : 0f) - (keyboard.sKey.isPressed ? 1f : 0f);
 
         bool sprinting = keyboard.leftShiftKey.isPressed && z > 0f;
-        float speed = sprinting ? sprintSpeed : walkSpeed;
+        float speed = (sprinting ? sprintSpeed : walkSpeed) * speedMultiplier;
 
         // The field of view is part of the camera's projection matrix. Lerp makes the change smooth.
         playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, sprinting ? sprintFov : normalFov, 8f * Time.deltaTime);
