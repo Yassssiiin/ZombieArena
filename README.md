@@ -90,7 +90,7 @@ Every hit gives 10 points and every kill 100. You carry two guns; buying a third
 | `Health.cs` | Hit points with damage, healing and death events, shared by the player, zombies and boss; the player slowly heals after 5 s without a hit |
 | `ZombieAI.cs` | Climbs out of the ground, NavMesh chase, melee attack on a cooldown, flinches when shot, drives the zombie Animator (walk / attack / hit / death) |
 | `WaveManager.cs` | 10 rounds that grow in size, speed and health, then the boss fight; zombie types, medkit drops, points and score, win check |
-| `BossSlam.cs` | The boss's ground slam: an expanding ring to jump over; faster below half health |
+| `BossSlam.cs` | The boss's attacks: a ground slam with a ring to jump over, and a charge; faster with double slams below half health |
 | `GameUI.cs` | HUD (round, points, weapon, ammo, HP, perks, boss bar, FPS), damage overlay, win / death screen |
 | `HitFeedback.cs` | Hitmarker around the crosshair (red on a kill) and floating damage numbers projected from the 3D hit point to the screen |
 | `ArmIK.cs` | Two-bone inverse kinematics (law of cosines) that moves the left hand onto the magazine during reload |

@@ -18,6 +18,8 @@ public class Gun : MonoBehaviour
     public float headshotMultiplier = 2f; // a hit on a collider tagged "Head" does damage x 2
     public WaveManager waves;           // gets told about hits, which earn points
 
+    public float clickMemory = 0.4f;    // seconds an early click is remembered until the gun is ready
+
     [Header("Effects")]
     public Transform gunModel;          // parent of all gun models and the arms, child of the camera
     public ArmIK leftHandIK;            // keeps the left hand on the gun, or on the magazine while reloading
@@ -35,6 +37,8 @@ public class Gun : MonoBehaviour
     public bool IsReloading { get; private set; }
 
     readonly List<Weapon> owned = new List<Weapon>();
+    float lastShotTime = -10f;
+    float lastClickTime = -10f;
     float nextShotTime;        // earliest time the next shot is allowed (controls fire rate)
     Vector3 gunRestPosition;   // where the gun returns to after recoil
     Quaternion gunRestRotation;
@@ -66,8 +70,10 @@ public class Gun : MonoBehaviour
         else if (keyboard.digit2Key.wasPressedThisFrame && owned.Count > 1) Equip(owned[1]);
         else if (mouse.scroll.ReadValue().y != 0f) Equip(owned[(owned.IndexOf(Current) + 1) % owned.Count]); // next, wrapping around
 
-        // Automatic guns fire while the button is held, the others once per click.
-        bool trigger = Current.automatic ? mouse.leftButton.isPressed : mouse.leftButton.wasPressedThisFrame;
+        // Automatic guns fire while the button is held, the others once per click. A click that comes
+        // a little too early is remembered, so fast clicking never loses a shot.
+        if (mouse.leftButton.wasPressedThisFrame) lastClickTime = Time.time;
+        bool trigger = Current.automatic ? mouse.leftButton.isPressed : Time.time - lastClickTime < clickMemory;
 
         if (keyboard.rKey.wasPressedThisFrame)
         {
@@ -106,6 +112,8 @@ public class Gun : MonoBehaviour
 
     void Shoot()
     {
+        lastShotTime = Time.time;
+        lastClickTime = -10f; // this click is used up
         nextShotTime = Time.time + 1f / Current.shotsPerSecond;
         Current.ammoInMagazine--;
 
@@ -192,6 +200,12 @@ public class Gun : MonoBehaviour
             Current.magazine.gameObject.SetActive(t < 0.4f || t > 0.5f);
         }
 
+        // Pump: between two shots the handle slides 9 cm back and forward again, and the left hand follows it.
+        float pumpTime = Mathf.Clamp01((Time.time - lastShotTime) * Current.shotsPerSecond); // 0 = just fired, 1 = ready
+        float pumpBack = Mathf.Sin(Mathf.InverseLerp(0.2f, 0.9f, pumpTime) * Mathf.PI);     // 0 -> 1 -> 0
+        Vector3 pumpOffset = Current.pumpParts.Length > 0 ? -gunModel.forward * 0.09f * pumpBack : Vector3.zero;
+        Current.MovePump(pumpOffset);
+
         // Left hand: 0 = holding the gun, 1 = on the magazine. ArmIK bends the arm to reach the goal.
         float toMagazine = 0f;
         if (IsReloading)
@@ -202,7 +216,7 @@ public class Gun : MonoBehaviour
         }
         Transform rest = Current.leftHandRest, reload = Current.leftHandReload;
         leftHandGoal.SetPositionAndRotation(
-            Vector3.Lerp(rest.position, reload.position, toMagazine),
+            Vector3.Lerp(rest.position, reload.position, toMagazine) + pumpOffset,
             Quaternion.Slerp(rest.rotation, reload.rotation, toMagazine));
     }
 

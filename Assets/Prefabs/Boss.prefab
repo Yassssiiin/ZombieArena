@@ -196,6 +196,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 82744753206812237, guid: 6756317dde995b44fb37290ba1b7bd5f, type: 3}
+      propertyPath: m_Acceleration
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 2701664034770408272, guid: 6756317dde995b44fb37290ba1b7bd5f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -245,6 +249,10 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7943514084070860101, guid: 6756317dde995b44fb37290ba1b7bd5f, type: 3}
+      propertyPath: canFlinch
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7943514084070860101, guid: 6756317dde995b44fb37290ba1b7bd5f, type: 3}
       propertyPath: attackRange
       value: 2.8
       objectReference: {fileID: 0}
@@ -285,10 +293,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5899387954d101140bcc3e3422c4f0c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossSlam
-  slamCooldown: 8
-  slamDamage: 35
+  slamCooldown: 7
+  slamDamage: 40
   ringSpeed: 9
   ringMaxRadius: 14
   jumpClearance: 0.4
   ring: {fileID: 3742041029026005934}
+  chargeCooldown: 9
+  chargeTime: 1.5
+  chargeSpeedUp: 2
+  chargeMinDistance: 6
   slamSound: {fileID: 8300000, guid: 3557c7f3770b50d4983b0893f3cd9830, type: 3}

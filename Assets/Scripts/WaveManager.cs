@@ -28,8 +28,8 @@ public class WaveManager : MonoBehaviour
     public GameObject bossPrefab;            // a copy of the zombie prefab with BossSlam.cs on it
     public ZombieType bossType;
     public Transform bossSpawnPoint;
-    public float bossSpeed = 2.6f;
-    public float timeBetweenBossHelpers = 5f; // normal zombies keep coming during the boss fight
+    public float bossSpeed = 2.9f;
+    public float timeBetweenBossHelpers = 4f; // more zombies keep coming during the boss fight
     public int maxBossHelpers = 5;
 
     [Header("Medkits")]
@@ -106,7 +106,7 @@ public class WaveManager : MonoBehaviour
         {
             if (Time.time >= nextHelperTime && ZombiesAlive <= maxBossHelpers) // the boss counts as one
             {
-                SpawnZombie(zombieTypes[zombieTypes.Length - 1]);
+                SpawnZombie(PickType(CurrentWave)); // runners and tanks too
                 nextHelperTime = Time.time + timeBetweenBossHelpers;
             }
             yield return null; // wait one frame

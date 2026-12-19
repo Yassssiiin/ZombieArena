@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // The numbers and parts that make one gun different from another. One of these sits on every gun
-// model under the camera. It has no behaviour of its own: Gun.cs does the shooting and reloading.
+// model under the camera. Gun.cs does the shooting and reloading.
 public class Weapon : MonoBehaviour
 {
     public string weaponName = "PISTOL";
@@ -32,7 +32,23 @@ public class Weapon : MonoBehaviour
     public Transform leftHandReload;    // where the left hand goes during the reload
     public Transform muzzle;            // the end of the barrel, for the muzzle flash
 
+    public Transform[] pumpParts;       // the shotgun's sliding handle (empty for the other guns)
+
     [HideInInspector] public Vector3 magazineRestPosition;
+    Vector3[] pumpRestPositions;
+
+    void Awake()
+    {
+        pumpRestPositions = new Vector3[pumpParts.Length];
+        for (int i = 0; i < pumpParts.Length; i++) pumpRestPositions[i] = pumpParts[i].localPosition;
+    }
+
+    // Slide the pump handle away from its rest position (offset in world space).
+    public void MovePump(Vector3 offset)
+    {
+        for (int i = 0; i < pumpParts.Length; i++)
+            pumpParts[i].localPosition = pumpRestPositions[i] + pumpParts[i].parent.InverseTransformVector(offset);
+    }
 
     public void FillAmmo()
     {

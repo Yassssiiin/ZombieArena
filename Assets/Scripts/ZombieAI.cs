@@ -10,6 +10,7 @@ public class ZombieAI : MonoBehaviour
     public float attackRange = 1.6f;     // metres
     public float attackDamage = 10f;
     public float attackCooldown = 1.2f;  // seconds between hits
+    public bool canFlinch = true;        // the boss doesn't: bullets can't stop it
 
     [Header("Rising from the ground")]
     public float riseTime = 1.5f;        // seconds to climb out
@@ -75,7 +76,7 @@ public class ZombieAI : MonoBehaviour
     // Hit reaction: play the "hurt" animation and stop walking for a moment.
     void Flinch()
     {
-        if (health.IsDead || Time.time < nextFlinchTime) return; // the death animation wins
+        if (!canFlinch || health.IsDead || Time.time < nextFlinchTime) return; // the death animation wins
         nextFlinchTime = Time.time + 1f;
         staggerUntil = Time.time + 0.35f;
         if (animator != null) animator.SetTrigger("Hit");
@@ -128,7 +129,14 @@ public class ZombieAI : MonoBehaviour
         agent.enabled = false;                       // stop pathfinding
         foreach (Collider c in GetComponentsInChildren<Collider>())
             c.enabled = false;                       // body and head hitbox: bullets now pass through
-        if (animator != null) animator.SetTrigger("Die");
+        if (animator != null)
+        {
+            // One shotgun shell can hurt and kill in the same frame. A waiting "Hit" or "Attack" trigger
+            // would then pull the corpse back onto its feet, so clear both and go straight to "Death".
+            animator.ResetTrigger("Hit");
+            animator.ResetTrigger("Attack");
+            animator.CrossFadeInFixedTime("Death", 0.1f); // blend into it over 0.1 s
+        }
         // ZombieEffects dissolves the body and then destroys it.
     }
 }
