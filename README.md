@@ -4,6 +4,10 @@ A first-person zombie wave-survival game made in **Unity 6 (URP)** for the CSC 3
 You start in a walled scrap yard at night with a pistol and a flashlight. Earn points by shooting zombies, spend them on
 wall guns, ammo, perks and the warehouse door, survive 10 rounds, then beat the final boss.
 
+## Play it (Windows, no Unity needed)
+
+Download [ZombieArena_Windows.zip](https://github.com/Yassssiiin/ZombieArena/raw/windows-build/ZombieArena_Windows.zip) (about 280 MB), extract it, and run `ZombieArena.exe`.
+
 ## Controls
 
 | Key | Action |
@@ -37,43 +41,34 @@ Every hit gives 10 points and every kill 100. You carry two guns; buying a third
 
 **Demo tip:** to show a late round, select the WaveManager in the scene and raise **Start Wave** (11 = the boss). Set it back to 1 afterwards.
 
-## Opening the project
+## Opening and editing the project
 
-1. Install **Unity 6000.7.1f1** and clone this repo (Git LFS is required for textures).
-2. The zombie, guns, first-person arms, zombie animations and arena props come from the Unity Asset Store. Their licence does not allow
-   re-uploading the files, so they are **not in this repo**. Import them (free) with the Unity CLI,
-   signed in to any Unity account:
+1. Install **Unity 6000.7.1f1**, **Git** with **Git LFS**, and the [Unity CLI](https://docs.unity.com/en-us/unity-cli/use-unity-cli) (`winget install -e --id Unity.CLI`).
+2. Clone the project:
 
    ```powershell
-   unity plugin install assetlibrary --accept-eula
-   unity assetlibrary import 29fbcc50-a54e-4529-af4e-0b9ebe402d6b --project . --render-pipeline urp
-   unity assetlibrary import 01a1a397-9ab9-7192-a91a-96d78b4af0a5 --project .
-   unity assetlibrary import 01a1c324-c0ce-7ad0-8970-3d8519914e15 --project .
-   unity assetlibrary import 1b6f0b1d-dfc6-45ac-9749-d918eb7b3ff4 --project .
-   # arena props (cars, barriers, barrels, crate, barrier blocks, dumpster)
-   unity assetlibrary import 01a1a38d-ec01-7517-a384-ede8590b1cd6 --project . --render-pipeline builtin
-   unity assetlibrary import 01a1a38d-ec01-74d4-ae3d-a75b80c308fe --project . --render-pipeline builtin
-   unity assetlibrary import 01a12261-3e9e-7614-af76-f5abce898506 --project . --render-pipeline builtin
-   unity assetlibrary import 01a1a40c-de2e-7a71-8bfe-c9adeb21c1e4 --project . --render-pipeline urp
-   unity assetlibrary import 01a1a40c-de2e-7a78-a22b-cb8b10b54b67 --project . --render-pipeline urp
-   unity assetlibrary import 01a1a40c-de2e-7a75-a670-625fe4b3a086 --project . --render-pipeline urp
-   unity assetlibrary import 01a1a486-3b8a-7a1f-a45a-49dbf23e6163 --project . --render-pipeline builtin
-   unity assetlibrary import 01a1a486-3b8a-7a20-ae59-6f7b152ef7f2 --project . --render-pipeline builtin
-   unity assetlibrary import 01a1a486-3b8a-7a22-83ad-3a380b417f53 --project . --render-pipeline builtin
-   unity assetlibrary import 01a1a486-3b8a-7a1d-9185-7a543452fcba --project . --render-pipeline builtin
-   unity assetlibrary import 01a12257-2ad8-7694-84cb-d02c9d7ac3af --project . --render-pipeline urp
-   unity assetlibrary import 01a1a436-f035-7693-b165-9ef0a50a1e09 --project . --render-pipeline builtin
-   # pistol, shotgun, SMG, perk machine, warehouse shelf
-   unity assetlibrary import 01a1a394-7ae9-758e-849a-ea0f915e42f2 --project . --render-pipeline builtin
-   unity assetlibrary import 01a1a481-edc9-7805-8545-b387b52c1cc5 --project . --render-pipeline builtin
-   unity assetlibrary import 01a1228b-c5af-703d-b5de-efba2d5ea0f4 --project . --render-pipeline builtin
-   unity assetlibrary import 01a12261-3e9e-7637-9101-62074e512a0b --project . --render-pipeline builtin
-   unity assetlibrary import 01a0ee38-097c-776f-8167-c9cf918b6f67 --project . --render-pipeline builtin
+   git clone https://github.com/Yassssiiin/ZombieArena.git
+   cd ZombieArena
    ```
+3. Download the models. They are free, but the Unity Asset Store licence does not allow re-uploading them, so they are **not in this repo**.
+   This script downloads all of them from the store (it asks you to sign in to a free Unity account):
 
-   The Built-in props then need their materials switched to URP (Window > Rendering > Render Pipeline Converter > Material Upgrade).
-   Or add the packages listed under Credits to your assets on the Asset Store and import them from the Package Manager.
-3. Open `Assets/Scenes/Arena.unity` and press Play.
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File SetupAssets.ps1
+   ```
+4. Open the project in Unity, then click **Zombie Arena > Fix Imported Materials** in the top menu once (otherwise some models are pink).
+5. Open `Assets/Scenes/Arena.unity` and press Play.
+
+### Sharing your changes
+
+```powershell
+git pull
+git add .
+git commit -m "What you changed"
+git push
+```
+
+Always `git pull` before you start. Two people should not edit `Arena.unity` at the same time: Git cannot merge scenes well.
 
 ## Scripts (`Assets/Scripts`)
 
