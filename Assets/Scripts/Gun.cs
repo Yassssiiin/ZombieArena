@@ -10,6 +10,7 @@ public class Gun : MonoBehaviour
     [Header("Shooting")]
     public Camera playerCamera;
     public float damage = 25f;
+    public float headshotMultiplier = 2f; // a hit on a collider tagged "Head" does damage x 2
     public float range = 100f;
     public float shotsPerSecond = 8f;
 
@@ -86,8 +87,14 @@ public class Gun : MonoBehaviour
             {
                 bloodSpray.transform.SetPositionAndRotation(hit.point, Quaternion.LookRotation(hit.normal));
                 bloodSpray.Emit(50);
-                target.TakeDamage(damage);
-                if (hitFeedback != null) hitFeedback.ShowHit(hit.point, damage, target.IsDead);
+
+                // Headshot: zombies have a small sphere collider on the head bone, tagged "Head",
+                // so it follows the head as the walk animation moves it.
+                bool headshot = hit.collider.CompareTag("Head");
+                float finalDamage = headshot ? damage * headshotMultiplier : damage;
+
+                target.TakeDamage(finalDamage);
+                if (hitFeedback != null) hitFeedback.ShowHit(hit.point, finalDamage, target.IsDead, headshot);
             }
             else
             {

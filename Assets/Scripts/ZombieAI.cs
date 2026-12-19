@@ -1,13 +1,20 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
-// Zombie behaviour: walk to the player along the baked NavMesh, hit them when close, die when Health runs out.
+// Zombie behaviour: climb out of the ground, walk to the player along the baked NavMesh,
+// hit them when close, die when Health runs out.
 [RequireComponent(typeof(NavMeshAgent), typeof(Health))]
 public class ZombieAI : MonoBehaviour
 {
     public float attackRange = 1.6f;     // metres
     public float attackDamage = 10f;
     public float attackCooldown = 1.2f;  // seconds between hits
+
+    [Header("Rising from the ground")]
+    public float riseTime = 1.5f;        // seconds to climb out
+    public float startDepth = 1.8f;      // how far below the floor it starts (a bit taller than the zombie)
+    public ParticleSystem dirtBurst;     // dirt effect prefab played where it comes out
 
     NavMeshAgent agent;     // Unity's pathfinding component: finds a route around crates and walls
     Health health;
@@ -17,8 +24,10 @@ public class ZombieAI : MonoBehaviour
     float nextAttackTime;
     float staggerUntil;     // while Time.time is below this, the zombie is flinching and can't move
     float nextFlinchTime;   // flinch at most once per second, or a machine gun would freeze it forever
+    bool rising;            // true while climbing out of the ground: no chasing or attacking yet
 
-    void Start()
+    // Start is a coroutine here, like WaveManager's: set up, then play the rise over several frames.
+    IEnumerator Start()
     {
         agent = GetComponent<NavMeshAgent>();
         health = GetComponent<Health>();
@@ -30,6 +39,37 @@ public class ZombieAI : MonoBehaviour
 
         health.onDeath.AddListener(Die); // run Die() when our Health hits zero
         health.onDamaged.AddListener(Flinch);
+
+        // --- Rise from the ground ---
+        // The NavMeshAgent starts switched off in the prefab: while on, it would snap the zombie
+        // straight back onto the floor and the rise would never be seen.
+        rising = true;
+        Vector3 groundPosition = transform.position;
+        Vector3 undergroundPosition = groundPosition + Vector3.down * startDepth;
+
+        // Face the player (yaw only) so it climbs out towards them.
+        Vector3 toPlayer = player.position - groundPosition;
+        float yaw = Quaternion.LookRotation(new Vector3(toPlayer.x, 0f, toPlayer.z)).eulerAngles.y;
+
+        if (dirtBurst != null)
+        {
+            ParticleSystem dirt = Instantiate(dirtBurst, groundPosition, Quaternion.identity);
+            Destroy(dirt.gameObject, riseTime + 2f); // clean up once the last bits of dirt have landed
+        }
+
+        for (float t = 0f; t < 1f; t += Time.deltaTime / riseTime)
+        {
+            float eased = 1f - (1f - t) * (1f - t); // ease-out: fast at first, slows near the top
+            transform.position = Vector3.Lerp(undergroundPosition, groundPosition, eased);
+            // Lean forward 40 degrees while climbing, straighten up by the end.
+            transform.rotation = Quaternion.Euler(40f * (1f - eased), yaw, 0f);
+            yield return null; // wait one frame
+        }
+
+        transform.SetPositionAndRotation(groundPosition, Quaternion.Euler(0f, yaw, 0f));
+        if (health.IsDead) yield break; // shot dead while climbing: don't start walking
+        agent.enabled = true;           // on the floor now: start pathfinding
+        rising = false;
     }
 
     // Hit reaction: play the "hurt" animation and stop walking for a moment.
@@ -43,7 +83,7 @@ public class ZombieAI : MonoBehaviour
 
     void Update()
     {
-        if (health.IsDead) return;
+        if (health.IsDead || rising) return;
 
         if (Time.time < staggerUntil)
         {
@@ -86,7 +126,8 @@ public class ZombieAI : MonoBehaviour
     void Die()
     {
         agent.enabled = false;                       // stop pathfinding
-        GetComponent<Collider>().enabled = false;    // bullets now pass through the body
+        foreach (Collider c in GetComponentsInChildren<Collider>())
+            c.enabled = false;                       // body and head hitbox: bullets now pass through
         if (animator != null) animator.SetTrigger("Die");
         Destroy(gameObject, 3f);                     // remove the body after 3 seconds
     }

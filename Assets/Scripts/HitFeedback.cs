@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 
 // Tells the player "your shot landed": a hitmarker that flashes around the crosshair
-// (red on a kill) and a damage number that floats up from the hit point and fades out.
+// (red on a kill) and a damage number (orange and bigger for a headshot) that floats up from the hit point and fades out.
 // Gun.cs calls ShowHit() every time a bullet damages something.
 public class HitFeedback : MonoBehaviour
 {
@@ -20,6 +20,7 @@ public class HitFeedback : MonoBehaviour
         public Vector3 worldPosition;
         public Vector2 screenOffset; // random nudge in pixels so quick hits don't stack on one spot
         public float age;
+        public float size;           // 1 = normal, bigger for headshots
     }
 
     readonly List<DamageNumber> numbers = new List<DamageNumber>();
@@ -30,7 +31,7 @@ public class HitFeedback : MonoBehaviour
         damageNumberTemplate.gameObject.SetActive(false);
     }
 
-    public void ShowHit(Vector3 hitPoint, float damage, bool killed)
+    public void ShowHit(Vector3 hitPoint, float damage, bool killed, bool headshot)
     {
         // Hitmarker: show it fully and make it a bit bigger; Update() fades and shrinks it back.
         Color color = killed ? new Color(1f, 0.2f, 0.15f) : Color.white;
@@ -42,12 +43,15 @@ public class HitFeedback : MonoBehaviour
         TMP_Text text = Instantiate(damageNumberTemplate, damageNumberTemplate.transform.parent);
         text.gameObject.SetActive(true);
         text.text = Mathf.RoundToInt(damage).ToString();
-        text.color = killed ? new Color(1f, 0.25f, 0.2f) : new Color(1f, 0.9f, 0.4f);
+        if (killed) text.color = new Color(1f, 0.25f, 0.2f);        // red: that hit killed it
+        else if (headshot) text.color = new Color(1f, 0.55f, 0.1f); // orange: headshot
+        else text.color = new Color(1f, 0.9f, 0.4f);                // yellow: normal hit
         numbers.Add(new DamageNumber
         {
             text = text,
             worldPosition = hitPoint,
             screenOffset = new Vector2(Random.Range(-50f, 50f), Random.Range(30f, 60f)), // up and to the side of the crosshair
+            size = headshot ? 1.5f : 1f,
         });
     }
 
@@ -71,7 +75,7 @@ public class HitFeedback : MonoBehaviour
 
             float life = n.age / numberLifetime;               // 0 = just spawned, 1 = done
             n.text.alpha = 1f - life * life;                   // stays clear at first, then fades quickly
-            n.text.transform.localScale = Vector3.one * (1f + 0.4f * (1f - life)); // pops in big, settles
+            n.text.transform.localScale = Vector3.one * n.size * (1f + 0.4f * (1f - life)); // pops in big, settles
 
             if (life >= 1f)
             {
