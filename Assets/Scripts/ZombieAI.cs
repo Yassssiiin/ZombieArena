@@ -45,7 +45,7 @@ public class ZombieAI : MonoBehaviour
         // straight back onto the floor and the rise would never be seen.
         rising = true;
         Vector3 groundPosition = transform.position;
-        Vector3 undergroundPosition = groundPosition + Vector3.down * startDepth;
+        Vector3 undergroundPosition = groundPosition + Vector3.down * startDepth * transform.localScale.y; // big zombies start deeper
 
         // Face the player (yaw only) so it climbs out towards them.
         Vector3 toPlayer = player.position - groundPosition;
@@ -129,6 +129,6 @@ public class ZombieAI : MonoBehaviour
         foreach (Collider c in GetComponentsInChildren<Collider>())
             c.enabled = false;                       // body and head hitbox: bullets now pass through
         if (animator != null) animator.SetTrigger("Die");
-        Destroy(gameObject, 3f);                     // remove the body after 3 seconds
+        // ZombieEffects dissolves the body and then destroys it.
     }
 }

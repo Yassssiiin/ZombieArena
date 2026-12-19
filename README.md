@@ -1,19 +1,21 @@
 # Zombie Arena
 
 A first-person zombie wave-survival game made in **Unity 6 (URP)** for the CSC 317 Computer Graphics final project.
-Survive 5 waves of zombies in a fenced yard at night, armed with a rifle and a flashlight.
+Survive 5 waves of zombies in a walled scrap yard at night, armed with a rifle and a flashlight.
 
 ## Controls
 
 | Key | Action |
 |---|---|
 | W A S D | Move |
+| Shift (hold) | Sprint |
 | Mouse | Look |
 | Space | Jump |
 | Left click (hold) | Shoot |
 | R | Reload |
 | F | Flashlight on/off |
-| Enter | Restart after win / death |
+| Esc | Pause (then Enter resume, R restart, Q quit) |
+| Enter | Start / play again after win or death |
 
 ## Opening the project
 
@@ -51,15 +53,21 @@ Survive 5 waves of zombies in a fenced yard at night, armed with a rifle and a f
 
 | Script | What it does |
 |---|---|
-| `PlayerController.cs` | Character-controller movement, mouse look, jump, flashlight toggle |
-| `Gun.cs` | Hitscan shooting (raycast from screen centre), fire rate, ammo, reload (code-driven animation: tilt, magazine out/in), recoil, muzzle flash, sparks |
-| `Health.cs` | Hit points with damage and death events, shared by the player and zombies |
-| `ZombieAI.cs` | NavMesh chase, melee attack on a cooldown, flinches when shot, drives the zombie Animator (walk / attack / hit / death) |
-| `WaveManager.cs` | Spawns 5 waves of faster, larger groups; scoring and win check |
+| `PlayerController.cs` | Character-controller movement, sprint (with wider field of view), mouse look, jump, flashlight toggle |
+| `Gun.cs` | Hitscan shooting (raycast from screen centre), double damage for headshots, fire rate, ammo, reload (code-driven animation: tilt, magazine out/in), recoil, muzzle flash, sparks |
+| `Health.cs` | Hit points with damage, healing and death events, shared by the player and zombies |
+| `ZombieAI.cs` | Climbs out of the ground, NavMesh chase, melee attack on a cooldown, flinches when shot, drives the zombie Animator (walk / attack / hit / death) |
+| `WaveManager.cs` | Spawns 5 waves of faster, larger groups; picks the zombie type (normal, runner, tank); drops medkits; scoring and win check |
 | `GameUI.cs` | HUD (wave, score, HP, ammo, FPS), damage overlay, win / death screen |
 | `HitFeedback.cs` | Hitmarker around the crosshair (red on a kill) and floating damage numbers projected from the 3D hit point to the screen |
 | `ArmIK.cs` | Two-bone inverse kinematics (law of cosines) that moves the left hand onto the magazine during reload |
 | `FlickerLight.cs` | Perlin-noise flicker for the broken street lamps |
+| `GameMenu.cs` | Start menu and pause menu |
+| `PlayerSounds.cs` | Footsteps (by distance walked) and hurt sound |
+| `ZombieEffects.cs` | Zombie voice, tint and the dissolve after death (drives the shader) |
+| `HealthPickup.cs` | Spinning medkit that heals 30 HP |
+
+**Own shader:** `Assets/Shaders/Zombie.shader` (HLSL): per-pixel Blinn-Phong lighting, normal mapping, glowing eyes, noise dissolve.
 
 ## Credits
 
@@ -69,3 +77,5 @@ Survive 5 waves of zombies in a fenced yard at night, armed with a rifle and a f
 - **First-person arms:** [Survivalist character](https://assetstore.unity.com/packages/slug/181470) (FPS gloved arms, recoloured as SWAT gear) (Unity Asset Store EULA)
 - **Arena props** (Unity Asset Store EULA): wrecked vans from [Flooded Grounds](https://assetstore.unity.com/packages/slug/48529); rusty car from [Countryside gas station](https://assetstore.unity.com/packages/slug/132485); [Concrete Barriers Pack](https://assetstore.unity.com/packages/slug/401364); oil barrels and crate from [Barrels and Crates PBR](https://assetstore.unity.com/packages/slug/124272); barrier blocks from [Defense Line Vol.3 - Barrier Breaker (FREE)](https://assetstore.unity.com/packages/slug/251803); [PBR Dirty Dumpster](https://assetstore.unity.com/packages/slug/59840)
 - **Textures:** Asphalt 02, Brick 4, Green Metal Rust and Weathered Brown Planks from [Poly Haven](https://polyhaven.com) (CC0)
+- **Night sky:** [Moonlit Golf](https://polyhaven.com/a/moonlit_golf) HDRI from Poly Haven (CC0)
+- **Sounds** (all from OpenGameArt): gunshot cut from [Gunshot Sounds](https://opengameart.org/content/gunshot-sounds) by Tabasco, © 2009 Vincent Sevedge ([CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/); shortened and normalised). CC0: [reload](https://opengameart.org/content/gun-reload-sounds) by SpringySpringo, [zombie noises](https://opengameart.org/content/zombie-noises-and-moans) by ianzazz, [undead moans](https://opengameart.org/content/undead-moans) by AntumDeluge, [zombie pain](https://opengameart.org/content/zombie-pain) by Vinrax, [crickets](https://opengameart.org/content/crickets-ambient-noise-loopable) by Wolfgang_ (Ted Kerr), [pickup](https://opengameart.org/content/item-pickup-key) by Musheran, [footsteps](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) by Fantozzi, [dirt and hit sounds](https://opengameart.org/content/100-cc0-sfx-2) by rubberduck

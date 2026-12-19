@@ -33,6 +33,7 @@ public class GameUI : MonoBehaviour
     float hitFlash;      // jumps up when the player is hit, then fades back to 0
     float smoothedFps;
     bool gameOver;
+    public bool IsGameOver => gameOver; // read by GameMenu
 
     void Start()
     {
@@ -50,7 +51,7 @@ public class GameUI : MonoBehaviour
         ammoText.text = gun.IsReloading ? "RELOADING..." : $"{gun.AmmoInMagazine} / {gun.reserveAmmo}";
         waveText.text = $"WAVE {waves.CurrentWave} / {waves.totalWaves}";
         scoreText.text = $"SCORE {waves.Score}";
-        centerText.text = (waves.WaveInProgress || gameOver) ? "" : $"WAVE {waves.CurrentWave}";
+        centerText.text = (waves.WaveInProgress || Time.timeScale == 0f) ? "" : $"WAVE {waves.CurrentWave}";
 
         // Red screen: a short flash on every hit, plus a steady red tint below 30% health.
         hitFlash = Mathf.Max(hitFlash - Time.deltaTime, 0f);
@@ -66,7 +67,7 @@ public class GameUI : MonoBehaviour
         // After the game ends, Enter reloads the scene to play again.
         if (gameOver && Keyboard.current.enterKey.wasPressedThisFrame)
         {
-            Time.timeScale = 1f;
+            GameMenu.skipMenu = true; // straight into a new game, not back to the start menu
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }

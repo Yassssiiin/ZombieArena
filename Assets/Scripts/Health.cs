@@ -27,4 +27,16 @@ public class Health : MonoBehaviour
 
         if (IsDead) onDeath.Invoke();
     }
+
+    public void Heal(float amount)
+    {
+        CurrentHealth = Mathf.Min(CurrentHealth + amount, maxHealth); // never above the maximum
+    }
+
+    // Used by WaveManager right after spawning, to make weaker and stronger zombies.
+    public void SetMaxHealth(float amount)
+    {
+        maxHealth = amount;
+        CurrentHealth = amount;
+    }
 }

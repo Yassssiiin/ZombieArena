@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 82744753206812237}
   - component: {fileID: 2860460415769977525}
   - component: {fileID: 7943514084070860101}
+  - component: {fileID: 5691399469529932848}
+  - component: {fileID: 2006566272118094308}
   m_Layer: 0
   m_Name: Zombie
   m_TagString: Untagged
@@ -118,6 +120,129 @@ MonoBehaviour:
   riseTime: 1.5
   startDepth: 1.8
   dirtBurst: {fileID: 95630681907716979, guid: 00ac70f8339b5c3419fcdddc7e57d884, type: 3}
+--- !u!82 &5691399469529932848
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3958012280240375210}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.8
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 3
+  MaxDistance: 40
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &2006566272118094308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3958012280240375210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1d84b179ee5be34daf1b2dd1e76204a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieEffects
+  audioSource: {fileID: 5691399469529932848}
+  groans:
+  - {fileID: 8300000, guid: d61928703e45b97498e14b82888c047a, type: 3}
+  - {fileID: 8300000, guid: da7e8c9788b8c6e46b8683ef208f05ac, type: 3}
+  - {fileID: 8300000, guid: 3ef1a31155b490f44850d378795c7b3f, type: 3}
+  - {fileID: 8300000, guid: 97998d00ceda8f74f8b96b0ade12641a, type: 3}
+  - {fileID: 8300000, guid: 1a73a6daa42210144ab5883fa6f960d7, type: 3}
+  - {fileID: 8300000, guid: 4bb9e4d914e4cb84499a87468a5b7e8d, type: 3}
+  - {fileID: 8300000, guid: 8baf33d5fb890de48b04b5ea32eb198f, type: 3}
+  riseSound: {fileID: 8300000, guid: 266f4b52b3814414f9a80f967b00b45c, type: 3}
+  painSound: {fileID: 8300000, guid: b99e7df801ab09941801fb534f16e438, type: 3}
+  dissolveDelay: 1.5
+  dissolveTime: 1.4
+  tint: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &5103213590119325176
 GameObject:
   m_ObjectHideFlags: 0
@@ -182,11 +307,19 @@ PrefabInstance:
     - target: {fileID: 696529709416778022, guid: 6f8e61bcfda026941b9194b1e2dcb048, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: a28c6bc6a958c174dab0d75148d58c03, type: 2}
+      objectReference: {fileID: 2100000, guid: b5420f83675b8e347a9dbd17f7706851, type: 2}
+    - target: {fileID: 1455683019668843165, guid: 6f8e61bcfda026941b9194b1e2dcb048, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8389c9c8ac33361489c6116a8b752564, type: 2}
+    - target: {fileID: 1864154946142941042, guid: 6f8e61bcfda026941b9194b1e2dcb048, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: fe5294a8533772d4fb21e1a1e01532b6, type: 2}
     - target: {fileID: 2664608116351050386, guid: 6f8e61bcfda026941b9194b1e2dcb048, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: a28c6bc6a958c174dab0d75148d58c03, type: 2}
+      objectReference: {fileID: 2100000, guid: b5420f83675b8e347a9dbd17f7706851, type: 2}
     - target: {fileID: 3547707238052702253, guid: 6f8e61bcfda026941b9194b1e2dcb048, type: 3}
       propertyPath: m_Name
       value: Visual
@@ -231,10 +364,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4890491713069805363, guid: 6f8e61bcfda026941b9194b1e2dcb048, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b5420f83675b8e347a9dbd17f7706851, type: 2}
+    - target: {fileID: 4968520818876434214, guid: 6f8e61bcfda026941b9194b1e2dcb048, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b5420f83675b8e347a9dbd17f7706851, type: 2}
+    - target: {fileID: 5653009205801181382, guid: 6f8e61bcfda026941b9194b1e2dcb048, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b5420f83675b8e347a9dbd17f7706851, type: 2}
     - target: {fileID: 7235870538879262484, guid: 6f8e61bcfda026941b9194b1e2dcb048, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: a28c6bc6a958c174dab0d75148d58c03, type: 2}
+      objectReference: {fileID: 2100000, guid: b5420f83675b8e347a9dbd17f7706851, type: 2}
     - target: {fileID: 7822753204050536685, guid: 6f8e61bcfda026941b9194b1e2dcb048, type: 3}
       propertyPath: m_Controller
       value: 
@@ -243,6 +388,26 @@ PrefabInstance:
       propertyPath: m_ApplyRootMotion
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7864005028093381804, guid: 6f8e61bcfda026941b9194b1e2dcb048, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 405724f73efd0194f84b73db1815d72f, type: 2}
+    - target: {fileID: 7864005028093381804, guid: 6f8e61bcfda026941b9194b1e2dcb048, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 405724f73efd0194f84b73db1815d72f, type: 2}
+    - target: {fileID: 7864005028093381804, guid: 6f8e61bcfda026941b9194b1e2dcb048, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4726b740293ce54488d0c8eafcedc103, type: 2}
+    - target: {fileID: 8200548751788754045, guid: 6f8e61bcfda026941b9194b1e2dcb048, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b5420f83675b8e347a9dbd17f7706851, type: 2}
+    - target: {fileID: 8832596695781514698, guid: 6f8e61bcfda026941b9194b1e2dcb048, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b5420f83675b8e347a9dbd17f7706851, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

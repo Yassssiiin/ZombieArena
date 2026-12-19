@@ -3,9 +3,30 @@ using UnityEngine;
 using UnityEngine.AI;
 
 // Runs the game's objective: survive 5 waves. Every wave has more zombies, and they walk faster.
-// Also keeps the score (points per kill).
+// Also keeps the score (points per kill), picks each zombie's type, and drops medkits.
 public class WaveManager : MonoBehaviour
 {
+    // One kind of zombie. They all use the same prefab with different numbers.
+    [System.Serializable]
+    public class ZombieType
+    {
+        public string name;
+        public int firstWave;          // doesn't appear before this wave
+        public float chance;           // 0..1
+        public float health;
+        public float damage;
+        public float speedMultiplier;
+        public float scale;
+        public Color tint;
+    }
+
+    [Header("Zombie types (tried in order; the last one is the normal zombie)")]
+    public ZombieType[] zombieTypes;
+
+    [Header("Medkits")]
+    public GameObject medkitPrefab;
+    public float medkitChance = 0.2f;        // chance that a killed zombie drops one
+
     [Header("Spawning")]
     public GameObject zombiePrefab;
     public Transform[] spawnPoints;          // empty objects placed around the edge of the arena
@@ -46,7 +67,7 @@ public class WaveManager : MonoBehaviour
 
             for (int i = 0; i < zombieCount; i++)
             {
-                SpawnZombie(speed);
+                SpawnZombie(PickType(wave), speed);
                 yield return new WaitForSeconds(timeBetweenSpawns);
             }
 
@@ -57,19 +78,38 @@ public class WaveManager : MonoBehaviour
         HasWon = true; // all waves cleared: GameUI shows the win screen
     }
 
-    void SpawnZombie(float speed)
+    // Try each special type in order; the first successful dice roll wins.
+    ZombieType PickType(int wave)
+    {
+        foreach (ZombieType type in zombieTypes)
+            if (wave >= type.firstWave && Random.value < type.chance) return type;
+        return zombieTypes[zombieTypes.Length - 1]; // otherwise a normal zombie
+    }
+
+    void SpawnZombie(ZombieType type, float speed)
     {
         Transform point = spawnPoints[Random.Range(0, spawnPoints.Length)];
         GameObject zombie = Instantiate(zombiePrefab, point.position, point.rotation);
-        zombie.GetComponent<NavMeshAgent>().speed = speed;
+        zombie.transform.localScale = Vector3.one * type.scale;
+        zombie.GetComponent<NavMeshAgent>().speed = speed * type.speedMultiplier;
+        zombie.GetComponent<ZombieAI>().attackDamage = type.damage;
+        zombie.GetComponent<ZombieEffects>().tint = type.tint;
 
         ZombiesAlive++;
-        zombie.GetComponent<Health>().onDeath.AddListener(OnZombieKilled); // count the kill when it dies
+        Health health = zombie.GetComponent<Health>();
+        health.SetMaxHealth(type.health);
+        health.onDeath.AddListener(() => OnZombieKilled(zombie.transform.position)); // count the kill when it dies
     }
 
-    void OnZombieKilled()
+    void OnZombieKilled(Vector3 position)
     {
         ZombiesAlive--;
         Score += pointsPerKill;
+
+        if (Random.value < medkitChance)
+        {
+            position.y = 0.5f; // just above the floor, even if it died while climbing out
+            Instantiate(medkitPrefab, position, Quaternion.identity);
+        }
     }
 }

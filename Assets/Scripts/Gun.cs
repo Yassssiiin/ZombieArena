@@ -42,7 +42,7 @@ public class Gun : MonoBehaviour
     float reloadStartTime;
     Vector3 reloadOffset;      // extra position offset while reloading (zero otherwise)
 
-    void Start()
+    void Awake() // not Start: the start menu disables this script, and the HUD needs the ammo count already
     {
         AmmoInMagazine = magazineSize;
         gunRestPosition = gunModel.localPosition;
